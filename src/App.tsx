@@ -47,6 +47,19 @@ interface GalleryItem {
   subtitle?: string;
 }
 
+// 🌟 УНИВЕРСАЛЬНАЯ ФУНКЦИЯ ДЛЯ КАРТИНОК ИЗ PUBLIC 🌟
+const getImageUrl = (path: string | undefined): string => {
+  if (!path) return '';
+  // Если это внешняя ссылка или base64 — оставляем как есть
+  if (path.startsWith('http') || path.startsWith('data:')) return path;
+
+  // Убираем слэш в начале, чтобы не было двойных слэшей, т.к. BASE_URL уже заканчивается на слэш
+  const cleanPath = path.startsWith('/') ? path.slice(1) : path;
+
+  // import.meta.env.BASE_URL автоматически подставит '/portfolio/' при билде
+  return `${import.meta.env.BASE_URL}${cleanPath}`;
+};
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<'overview' | 'projects' | 'experience' | 'sql' | 'visual'>('overview');
   const [projectFilter, setProjectFilter] = useState<string>('all');
@@ -465,7 +478,7 @@ export default function App() {
                           {project.cover && (
                               <div className="aspect-[16/10] bg-[#22252c] overflow-hidden relative">
                                 <img
-                                    src={project.cover}
+                                    src={getImageUrl(project.cover)}
                                     alt={project.title}
                                     className="w-full h-full object-cover"
                                 />
@@ -620,7 +633,7 @@ export default function App() {
                         {project.cover ? (
                             <div className="aspect-[16/10] bg-[#22252c] overflow-hidden relative">
                               <img
-                                  src={project.cover}
+                                  src={getImageUrl(project.cover)}
                                   alt={project.title}
                                   className="w-full h-full object-cover"
                               />
@@ -775,7 +788,7 @@ export default function App() {
                         className="md:col-span-5 cursor-pointer rounded-xl overflow-hidden border border-white/[0.08] group relative aspect-[4/3] bg-[#22252c]"
                     >
                       <img
-                          src="/images/docs/sertificate1c.JPG"
+                          src={getImageUrl('/images/docs/sertificate1c.JPG')}
                           alt="Сертификат 1С"
                           className="w-full h-full object-cover"
                       />
@@ -841,7 +854,7 @@ export default function App() {
                             className="aspect-[3/4] rounded-xl overflow-hidden border border-white/[0.08] bg-[#1e2026] cursor-pointer group relative"
                         >
                           <img
-                              src={doc.src}
+                              src={getImageUrl(doc.src)}
                               alt={doc.caption}
                               className="w-full h-full object-cover object-top"
                           />
@@ -1031,7 +1044,7 @@ export default function App() {
                             className="group relative aspect-[4/3] rounded-xl border border-white/[0.08] overflow-hidden bg-[#1e2026] cursor-pointer"
                         >
                           <img
-                              src={item.src}
+                              src={getImageUrl(item.src)}
                               alt={item.caption}
                               className="w-full h-full object-cover"
                           />
@@ -1141,7 +1154,7 @@ export default function App() {
                         <div className="space-y-3">
                           <div className="relative rounded-xl overflow-hidden border border-white/[0.08] aspect-[16/9] bg-[#121317] group">
                             <img
-                                src={currentImageSrc}
+                                src={getImageUrl(currentImageSrc)}
                                 alt={`${selectedProject.title} — слайд ${modalSlideIndex + 1}`}
                                 className="w-full h-full object-cover transition-all duration-300 cursor-pointer"
                                 onClick={() => openProjectLightbox(selectedProject, modalSlideIndex)}
@@ -1217,7 +1230,7 @@ export default function App() {
                                                 : 'border-white/[0.08] opacity-60 hover:opacity-100'
                                         }`}
                                     >
-                                      <img src={img} alt="" className="w-full h-full object-cover" />
+                                      <img src={getImageUrl(img)} alt="" className="w-full h-full object-cover" />
                                       <span className="absolute bottom-0.5 right-0.5 text-[9px] font-mono bg-black/80 px-1 rounded text-white">
                               {idx + 1}
                             </span>
@@ -1442,7 +1455,7 @@ export default function App() {
 
                     {/* Displayed Image */}
                     <img
-                        src={current.src}
+                        src={getImageUrl(current.src)}
                         alt={current.caption || ''}
                         className="max-w-full max-h-[70vh] object-contain rounded-xl border border-white/[0.12] shadow-2xl transition-all duration-200"
                     />
@@ -1487,7 +1500,7 @@ export default function App() {
                                           : 'border-white/[0.1] opacity-50 hover:opacity-90'
                                   }`}
                               >
-                                <img src={item.src} alt="" className="w-full h-full object-cover" />
+                                <img src={getImageUrl(item.src)} alt="" className="w-full h-full object-cover" />
                                 <span className="absolute bottom-0 right-0 text-[8px] font-mono bg-black/75 px-1 text-white">
                           {idx + 1}
                         </span>
