@@ -1,0 +1,6 @@
+{
+  "name": "Vlad Jutnik — Portfolio & Systems Suite",
+  "description": "Портфолио инженера-программиста и бизнес-аналитика: разработка ИС, аналитика данных, веб-сервисы и визуализация.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

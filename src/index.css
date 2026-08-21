@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #15161a;
+  --bg-elevated: #1e2025;
+  --bg-glass: rgba(28, 30, 37, 0.82);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-hover: rgba(255, 255, 255, 0.18);
+  --text: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #7c4dff;
+  --accent-cyan: #22d3ee;
+}
+
+body {
+  background-color: #15161a;
+  color: #f8fafc;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Ensure cursor pointer on all buttons, links and clickable elements */
+button,
+a,
+[role="button"],
+input[type="button"],
+input[type="submit"] {
+  cursor: pointer !important;
+}
+
+.glass {
+  background: rgba(26, 28, 34, 0.85);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.card-glow {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-glow:hover {
+  border-color: rgba(124, 77, 255, 0.4);
+  box-shadow: 0 10px 30px -10px rgba(124, 77, 255, 0.25);
+  transform: translateY(-2px);
+  background-color: #23262e;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #c499ff 0%, #8b5cf6 50%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #38bdf8 0%, #22d3ee 60%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #15161a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333742;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #474e5d;
+}
