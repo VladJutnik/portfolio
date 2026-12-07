@@ -743,6 +743,65 @@ export default function App() {
                   </div>
                 </div>
 
+                {/* Honorary Certificate Section (Rospotrebnadzor) */}
+                <div className="rounded-2xl border border-white/[0.08] bg-[#1e2026] p-6 sm:p-8">
+                  <div className="grid md:grid-cols-12 gap-8 items-center">
+                    <div className="md:col-span-7 space-y-4">
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#7c4dff]/15 text-[#c499ff] text-xs sm:text-sm font-mono font-medium">
+                        <Award className="w-4 h-4" /> Почётная грамота
+                      </div>
+                      <h3 className="text-xl sm:text-2xl font-bold text-white">Почётная грамота Роспотребнадзора</h3>
+                      <p className="text-sm sm:text-base text-[#cbd5e1] leading-relaxed">
+                        За добросовестный и безупречный труд, активную работу и в связи с Днём федерального государственного
+                        санитарно-эпидемиологического надзора.
+                      </p>
+                      <div className="text-xs sm:text-sm font-mono text-[#94a3b8] space-y-1.5">
+                        <div>Руководитель: <span className="text-white font-semibold">А.Ю. Попова</span></div>
+                        <div>Приказ: <span className="text-white font-semibold">№ 260 – л/о от 16 июля 2026 г.</span></div>
+                        <div>Награждён: <span className="text-white font-semibold">Жутник Владислав Андреевич</span></div>
+                      </div>
+                      <button
+                          onClick={() =>
+                              openGalleryLightbox([
+                                {
+                                  src: '/images/docs/gramota-rospotrebnadzor.jpg',
+                                  caption: 'Почётная грамота Роспотребнадзора — Жутник Владислав Андреевич',
+                                  subtitle: 'Руководитель А.Ю. Попова • Приказ № 260 – л/о от 16 июля 2026 г.',
+                                },
+                              ])
+                          }
+                          className="px-4 py-2.5 rounded-xl bg-[#7c4dff]/20 hover:bg-[#7c4dff]/30 text-[#c499ff] border border-[#7c4dff]/30 text-sm font-medium flex items-center gap-2 transition-all cursor-pointer"
+                      >
+                        <ZoomIn className="w-4 h-4" /> Посмотреть грамоту
+                      </button>
+                    </div>
+
+                    <div
+                        onClick={() =>
+                            openGalleryLightbox([
+                              {
+                                src: '/images/docs/gramota-rospotrebnadzor.jpg',
+                                caption: 'Почётная грамота Роспотребнадзора — Жутник Владислав Андреевич',
+                                subtitle: 'Руководитель А.Ю. Попова • Приказ № 260 – л/о от 16 июля 2026 г.',
+                              },
+                            ])
+                        }
+                        className="md:col-span-5 cursor-pointer rounded-xl overflow-hidden border border-white/[0.08] group relative aspect-[4/3] bg-[#16181d]"
+                    >
+                      <img
+                          src={getImageUrl('/images/docs/gramota-rospotrebnadzor.jpg')}
+                          alt="Почётная грамота Роспотребнадзора"
+                          className="w-full h-full object-contain p-2"
+                      />
+                      <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="text-sm text-white bg-black/70 px-3.5 py-2 rounded-lg border border-white/20">
+                      Увеличить
+                    </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 {/* 1C Certificate Section */}
                 <div className="rounded-2xl border border-white/[0.08] bg-[#1e2026] p-6 sm:p-8">
                   <div className="grid md:grid-cols-12 gap-8 items-center">
